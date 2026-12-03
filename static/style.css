@@ -7,49 +7,57 @@
   color-scheme: light dark;
 
   /* paleta */
-  --azul: #4F46E5;
-  --azul-hover: #4338CA;
-  --roxo: #7C3AED;
+  /* --azul é a cor principal da marca (agora verde); --roxo é o fim do gradiente */
+  --azul: #15803D;
+  --azul-hover: #166534;
+  --roxo: #16A34A;
   --amarelo: #F59E0B;
   --verde: #059669;
   --vermelho: #E11D48;
 
-  --fundo: #F5F5FB;
+  --fundo: #F4FAF6;
   --superficie: #FFFFFF;
-  --texto: #1E1B3A;
-  --texto-suave: #6B6890;
-  --borda: #E4E3F2;
-  --linha-hover: #F0EFFC;
+  --texto: #0F2A1D;
+  --texto-suave: #55705F;
+  --borda: #D8EADF;
+  --linha-hover: #ECF7F0;
 
   /* texto sobre cores sólidas */
   --sobre-azul: #FFFFFF;
-  --sobre-amarelo: #1E1B3A;
+  --sobre-amarelo: #0F2A1D;
   --sobre-vermelho: #FFFFFF;
 
   /* badges e avisos (fundo suave + texto) */
   --verde-fundo: #D1FAE5;
   --verde-texto: #065F46;
-  --azul-fundo: #E0E7FF;
-  --azul-texto: #3730A3;
+  --azul-fundo: #DCFCE7;
+  --azul-texto: #14532D;
   --vermelho-fundo: #FFE4E6;
   --vermelho-texto: #9F1239;
-  --cinza-fundo: #ECEBF5;
-  --cinza-texto: #55537A;
+  --cinza-fundo: #E8F0EA;
+  --cinza-texto: #4B6354;
+
+  /* lombadas da ilustração de livros */
+  --livro-1: #166534;
+  --livro-2: #22C55E;
+  --livro-3: #BBF7D0;
+  --livro-4: #F59E0B;
+  --livro-5: #14532D;
 
   /* gradientes */
   --grad-principal: linear-gradient(135deg, var(--azul), var(--roxo));
   --grad-fundo: linear-gradient(180deg, var(--azul-fundo), var(--fundo) 280px);
 
   /* menu lateral (escuro nos dois modos) */
-  --lateral-fundo: #1B1745;
-  --lateral-texto: #B9B6E6;
+  --lateral-fundo: #0F3D26;
+  --lateral-texto: #B7DCC5;
   --lateral-forte: #FFFFFF;
-  --lateral-hover: #2A2566;
-  --lateral-borda: #322D75;
+  --lateral-hover: #17543A;
+  --lateral-borda: #1F6648;
 
-  --sombra: 0 1px 2px rgba(30, 27, 58, 0.06), 0 8px 24px rgba(79, 70, 229, 0.08);
-  --sombra-forte: 0 10px 28px rgba(79, 70, 229, 0.28);
-  --foco: rgba(79, 70, 229, 0.3);
+  --sombra: 0 1px 2px rgba(15, 42, 29, 0.06), 0 8px 24px rgba(21, 128, 61, 0.08);
+  --sombra-forte: 0 10px 28px rgba(21, 128, 61, 0.28);
+  --foco: rgba(21, 128, 61, 0.3);
 
   /* medidas */
   --raio: 14px;
@@ -62,40 +70,44 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --azul: #818CF8;
-    --azul-hover: #A5B4FC;
-    --roxo: #A78BFA;
+    --azul: #4ADE80;
+    --azul-hover: #86EFAC;
+    --roxo: #34D399;
     --amarelo: #FBBF24;
     --verde: #34D399;
     --vermelho: #FB7185;
 
-    --fundo: #0E0C24;
-    --superficie: #17143A;
-    --texto: #ECEBFA;
-    --texto-suave: #A09DC9;
-    --borda: #2D2966;
-    --linha-hover: #201C4D;
+    --fundo: #07140D;
+    --superficie: #0E2217;
+    --texto: #E6F4EA;
+    --texto-suave: #94B8A2;
+    --borda: #1F3B2A;
+    --linha-hover: #14301F;
 
-    --sobre-azul: #0E0C24;
-    --sobre-amarelo: #0E0C24;
-    --sobre-vermelho: #0E0C24;
+    --sobre-azul: #07140D;
+    --sobre-amarelo: #07140D;
+    --sobre-vermelho: #07140D;
 
     --verde-fundo: #0F3A2E;
     --verde-texto: #6EE7B7;
-    --azul-fundo: #25226B;
-    --azul-texto: #C7D2FE;
+    --azul-fundo: #14432B;
+    --azul-texto: #BBF7D0;
     --vermelho-fundo: #45142A;
     --vermelho-texto: #FDA4AF;
-    --cinza-fundo: #2D2966;
-    --cinza-texto: #D4D2F0;
+    --cinza-fundo: #1F3B2A;
+    --cinza-texto: #CDE5D5;
 
-    --lateral-fundo: #120F33;
-    --lateral-hover: #211D52;
-    --lateral-borda: #2A2663;
+    --livro-1: #4ADE80;
+    --livro-2: #16A34A;
+    --livro-5: #166534;
+
+    --lateral-fundo: #051A10;
+    --lateral-hover: #0F3322;
+    --lateral-borda: #17402B;
 
     --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
-    --sombra-forte: 0 10px 28px rgba(129, 140, 248, 0.25);
-    --foco: rgba(129, 140, 248, 0.45);
+    --sombra-forte: 0 10px 28px rgba(74, 222, 128, 0.22);
+    --foco: rgba(74, 222, 128, 0.4);
   }
 }
 
@@ -200,7 +212,7 @@ a { color: var(--azul); }
 .conteudo-interno { max-width: 1040px; margin: 0 auto; }
 
 /* tela de login: sem menu, formulário centralizado */
-.layout-login { grid-template-columns: 1fr; }
+.layout-login { grid-template-columns: 1fr; background: var(--grad-principal); }
 .layout-login .conteudo {
   display: flex;
   align-items: center;
@@ -209,7 +221,50 @@ a { color: var(--azul); }
 .layout-login .conteudo-interno { width: 100%; max-width: 420px; margin: 0; }
 .login-caixa { padding: var(--espaco-4) var(--espaco-3); }
 .login-caixa .formulario { max-width: none; }
-.login-marca { margin: 0 0 var(--espaco-3); }
+.login-marca { margin: 0 0 var(--espaco-3); color: var(--texto); }
+.layout-login .card { box-shadow: var(--sombra-forte); }
+
+/* ilustração: livros em pé numa prateleira, desenhados só com CSS */
+.livros-ilustracao {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  margin: 0 auto var(--espaco-3);
+  padding: 0 var(--espaco-2);
+  border-bottom: 6px solid var(--livro-5);
+  border-radius: 0 0 3px 3px;
+}
+.livro {
+  position: relative;
+  display: block;
+  width: 22px;
+  border-radius: 3px 3px 0 0;
+}
+/* faixa decorativa perto do topo da lombada */
+.livro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 5px;
+  background: var(--livro-3);
+  opacity: 0.85;
+}
+.livro-1 { height: 74px; background: var(--livro-1); }
+.livro-2 { width: 18px; height: 58px; background: var(--livro-2); }
+.livro-3 { width: 26px; height: 84px; background: var(--livro-5); }
+.livro-4 { height: 66px; background: var(--livro-4); }
+.livro-5 { width: 18px; height: 78px; background: var(--livro-3); }
+.livro-5::after { background: var(--livro-1); }
+.livro-6 {
+  height: 70px;
+  background: var(--livro-2);
+  transform: rotate(8deg);
+  transform-origin: bottom left;
+  margin-left: 8px;
+}
 
 .cabecalho-pagina { margin-bottom: var(--espaco-3); }
 .cabecalho-pagina p { margin: 0; }
