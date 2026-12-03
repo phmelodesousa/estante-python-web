@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+
+{% macro campo(nome, rotulo, tipo="text", ajuda="") %}
+  <div class="campo {% if erros[nome] %}campo-erro{% endif %}">
+    <label for="{{ nome }}">{{ rotulo }}</label>
+    <input id="{{ nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ valores[nome] }}">
+    {% if erros[nome] %}
+      <span class="mensagem-erro">{{ erros[nome] }}</span>
+    {% elif ajuda %}
+      <span class="ajuda">{{ ajuda }}</span>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>{{ titulo_pagina }}</h1>
+  </header>
+
+  <section class="card">
+    <form class="formulario" method="post" novalidate>
+      {{ campo("titulo", "Título") }}
+      {{ campo("autor", "Autor") }}
+      {{ campo("ano", "Ano", "number", "Opcional.") }}
+      {{ campo("exemplares", "Exemplares", "number",
+               "Emprestados agora: " ~ emprestados ~ ". O total não pode ficar abaixo disso."
+               if emprestados is not none else "Quantos exemplares a biblioteca tem.") }}
+
+      <div class="formulario-acoes">
+        <button class="botao botao-principal" type="submit">Salvar</button>
+        <a class="botao botao-secundario" href="{{ url_for('livros') }}">Cancelar</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

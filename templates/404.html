@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada{% endblock %}
+{% block conteudo %}
+  <section class="card">
+    <div class="vazio">
+      <p class="vazio-titulo">Página não encontrada</p>
+      <p class="texto-suave">Não achamos o que você procurava.</p>
+      <a class="botao botao-principal" href="{{ url_for('painel') }}">Voltar ao painel</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block titulo %}Leitores{% endblock %}
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Leitores</h1>
+    <p class="texto-suave">As pessoas cadastradas para pegar livros emprestados.</p>
+  </header>
+
+  <p><a class="botao botao-principal" href="{{ url_for('novo_leitor') }}">Novo leitor</a></p>
+
+  <form class="busca" method="get" action="{{ url_for('leitores') }}">
+    <input type="search" name="q" value="{{ busca }}"
+           placeholder="Buscar por nome" aria-label="Buscar por nome">
+    <button class="botao botao-principal" type="submit">Buscar</button>
+    {% if busca %}
+      <a class="botao botao-secundario" href="{{ url_for('leitores') }}">Limpar</a>
+    {% endif %}
+  </form>
+
+  {% if leitores %}
+    <div class="tabela-envoltorio">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for leitor in leitores %}
+            <tr>
+              <td>{{ leitor.nome }}</td>
+              <td>{{ leitor.email }}</td>
+              <td>{{ leitor.telefone if leitor.telefone else "—" }}</td>
+              <td>
+                <div class="acoes">
+                  <a class="botao botao-secundario botao-pequeno"
+                     href="{{ url_for('editar_leitor', leitor_id=leitor.id) }}">Editar</a>
+                  <a class="botao botao-perigo botao-pequeno"
+                     href="{{ url_for('excluir_leitor', leitor_id=leitor.id) }}">Excluir</a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <section class="card">
+      <div class="vazio">
+        {% if busca %}
+          <p class="vazio-titulo">Nenhum leitor encontrado</p>
+          <p class="texto-suave">Nenhum nome combina com “{{ busca }}”. Tente outro termo.</p>
+          <a class="botao botao-secundario" href="{{ url_for('leitores') }}">Ver todos os leitores</a>
+        {% else %}
+          <p class="vazio-titulo">Nenhum leitor cadastrado</p>
+          <p class="texto-suave">Cadastre o primeiro leitor para começar a emprestar livros.</p>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

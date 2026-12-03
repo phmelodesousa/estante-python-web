@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+  <section class="card login-caixa">
+    <div class="marca login-marca">
+      <span class="marca-ponto"></span>Estante
+    </div>
+    <h1>Entrar</h1>
+    <p class="texto-suave">Acesse o sistema da biblioteca.</p>
+
+    {% if erro %}
+      <div class="flash flash-erro" role="alert">{{ erro }}</div>
+    {% endif %}
+
+    <form class="formulario" method="post" novalidate>
+      <div class="campo">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" name="usuario" type="text" value="{{ usuario }}"
+               autocomplete="username" autofocus>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password">
+      </div>
+      <div class="formulario-acoes">
+        <button class="botao botao-principal" type="submit">Entrar</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}Acervo{% endblock %}
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Acervo</h1>
+    <p class="texto-suave">Os livros da biblioteca e quantos exemplares estão disponíveis.</p>
+  </header>
+
+  <p><a class="botao botao-principal" href="{{ url_for('novo_livro') }}">Novo livro</a></p>
+
+  <form class="busca" method="get" action="{{ url_for('livros') }}">
+    <input type="search" name="q" value="{{ busca }}"
+           placeholder="Buscar por título ou autor" aria-label="Buscar por título ou autor">
+    <button class="botao botao-principal" type="submit">Buscar</button>
+    {% if busca %}
+      <a class="botao botao-secundario" href="{{ url_for('livros') }}">Limpar</a>
+    {% endif %}
+  </form>
+
+  {% if livros %}
+    <div class="tabela-envoltorio">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Ano</th>
+            <th>Disponibilidade</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for livro in livros %}
+            <tr>
+              <td>{{ livro.titulo }}</td>
+              <td>{{ livro.autor }}</td>
+              <td>{{ livro.ano if livro.ano else "—" }}</td>
+              <td>
+                <span class="badge {{ 'badge-verde' if livro.disponiveis > 0 else 'badge-vermelho' }}">
+                  {{ livro.disponiveis }} de {{ livro.exemplares }}
+                </span>
+              </td>
+              <td>
+                <div class="acoes">
+                  <a class="botao botao-secundario botao-pequeno"
+                     href="{{ url_for('editar_livro', livro_id=livro.id) }}">Editar</a>
+                  <a class="botao botao-perigo botao-pequeno"
+                     href="{{ url_for('excluir_livro', livro_id=livro.id) }}">Excluir</a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <section class="card">
+      <div class="vazio">
+        {% if busca %}
+          <p class="vazio-titulo">Nenhum livro encontrado</p>
+          <p class="texto-suave">Nada no acervo combina com “{{ busca }}”. Tente outro termo.</p>
+          <a class="botao botao-secundario" href="{{ url_for('livros') }}">Ver todos os livros</a>
+        {% else %}
+          <p class="vazio-titulo">O acervo está vazio</p>
+          <p class="texto-suave">Ainda não há livros cadastrados.</p>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

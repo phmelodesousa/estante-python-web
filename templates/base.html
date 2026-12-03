@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Estante{% endblock %} · Estante</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout {% if not session.usuario %}layout-login{% endif %}">
+    {% if session.usuario %}
+    <aside class="lateral">
+      <a class="marca" href="{{ url_for('painel') }}">
+        <span class="marca-ponto"></span>Estante
+      </a>
+      <nav class="menu">
+        <a class="menu-item {% if request.endpoint == 'painel' %}ativo{% endif %}"
+           href="{{ url_for('painel') }}">Painel</a>
+        <a class="menu-item {% if request.endpoint in ('livros', 'novo_livro', 'editar_livro', 'excluir_livro') %}ativo{% endif %}"
+           href="{{ url_for('livros') }}">Acervo</a>
+        <a class="menu-item {% if request.endpoint in ('leitores', 'novo_leitor', 'editar_leitor', 'excluir_leitor') %}ativo{% endif %}"
+           href="{{ url_for('leitores') }}">Leitores</a>
+        <a class="menu-item {% if request.endpoint in ('emprestimos', 'novo_emprestimo') %}ativo{% endif %}"
+           href="{{ url_for('emprestimos') }}">Empréstimos</a>
+      </nav>
+      <div class="lateral-usuario">
+        <span class="usuario-nome">Olá, {{ session.usuario }}</span>
+        <form method="post" action="{{ url_for('logout') }}">
+          <button class="botao botao-secundario botao-pequeno" type="submit">Sair</button>
+        </form>
+      </div>
+    </aside>
+    {% endif %}
+
+    <main class="conteudo">
+      <div class="conteudo-interno">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+          {% for categoria, texto in mensagens %}
+            <div class="flash flash-{{ categoria }}" role="status">{{ texto }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

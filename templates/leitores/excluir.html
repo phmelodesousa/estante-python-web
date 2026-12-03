@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Excluir leitor{% endblock %}
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Excluir leitor</h1>
+  </header>
+
+  <section class="card">
+    <h2>{{ leitor.nome }}</h2>
+    <p class="texto-suave">{{ leitor.email }}</p>
+
+    {% if emprestimos %}
+      <p>
+        Este leitor não pode ser excluído: ele aparece em
+        {{ emprestimos }} empréstimo{{ "s" if emprestimos != 1 }} (ativos ou já devolvidos),
+        e o histórico precisa continuar apontando para ele.
+      </p>
+      <div class="formulario-acoes">
+        <a class="botao botao-secundario" href="{{ url_for('leitores') }}">Voltar aos leitores</a>
+      </div>
+    {% else %}
+      <p>Tem certeza de que deseja excluir este leitor? Esta ação não pode ser desfeita.</p>
+      <form method="post" class="formulario-acoes">
+        <button class="botao botao-perigo" type="submit">Excluir leitor</button>
+        <a class="botao botao-secundario" href="{{ url_for('leitores') }}">Cancelar</a>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

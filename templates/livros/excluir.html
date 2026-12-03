@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Excluir livro{% endblock %}
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Excluir livro</h1>
+  </header>
+
+  <section class="card">
+    <h2>{{ livro.titulo }}</h2>
+    <p class="texto-suave">{{ livro.autor }}{% if livro.ano %} · {{ livro.ano }}{% endif %}</p>
+
+    {% if emprestimos %}
+      <p>
+        Este livro não pode ser excluído: ele aparece em
+        {{ emprestimos }} empréstimo{{ "s" if emprestimos != 1 }} (ativos ou já devolvidos),
+        e o histórico precisa continuar apontando para ele.
+      </p>
+      <div class="formulario-acoes">
+        <a class="botao botao-secundario" href="{{ url_for('livros') }}">Voltar ao acervo</a>
+      </div>
+    {% else %}
+      <p>Tem certeza de que deseja excluir este livro? Esta ação não pode ser desfeita.</p>
+      <form method="post" class="formulario-acoes">
+        <button class="botao botao-perigo" type="submit">Excluir livro</button>
+        <a class="botao botao-secundario" href="{{ url_for('livros') }}">Cancelar</a>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

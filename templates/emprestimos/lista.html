@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titulo %}Empréstimos{% endblock %}
+
+{% set filtros = [
+  ("todos", "Todos"),
+  ("ativos", "Ativos"),
+  ("atrasados", "Atrasados"),
+  ("devolvidos", "Devolvidos"),
+] %}
+{% set status_badge = {
+  "devolvido": ("badge-cinza", "Devolvido"),
+  "atrasado": ("badge-vermelho", "Atrasado"),
+  "no_prazo": ("badge-azul", "No prazo"),
+} %}
+{% set vazio_texto = {
+  "todos": "Nenhum empréstimo registrado",
+  "ativos": "Nenhum empréstimo ativo",
+  "atrasados": "Nenhum empréstimo atrasado",
+  "devolvidos": "Nenhum empréstimo devolvido",
+} %}
+
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Empréstimos</h1>
+    <p class="texto-suave">Quem está com qual livro, e até quando.</p>
+  </header>
+
+  <p><a class="botao botao-principal" href="{{ url_for('novo_emprestimo') }}">Novo empréstimo</a></p>
+
+  <nav class="busca" aria-label="Filtrar por status">
+    {% for valor, rotulo in filtros %}
+      {% set atual = (valor == filtro) %}
+      <a class="botao botao-pequeno {{ 'botao-principal' if atual else 'botao-secundario' }}"
+         {% if atual %}aria-current="page"{% endif %}
+         href="{{ url_for('emprestimos') if valor == 'todos' else url_for('emprestimos', status=valor) }}">{{ rotulo }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if emprestimos %}
+    <div class="tabela-envoltorio">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Livro</th>
+            <th>Leitor</th>
+            <th>Emprestado em</th>
+            <th>Previsto para</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in emprestimos %}
+            {% set classe, texto = status_badge[e.status] %}
+            <tr>
+              <td>{{ e.livro }}</td>
+              <td>{{ e.leitor }}</td>
+              <td>{{ e.data_emprestimo | data_br }}</td>
+              <td>{{ e.data_prevista | data_br }}</td>
+              <td><span class="badge {{ classe }}">{{ texto }}</span></td>
+              <td>
+                {% if e.status != "devolvido" %}
+                  <div class="acoes">
+                    <form method="post"
+                          action="{{ url_for('devolver_emprestimo', emprestimo_id=e.id) }}">
+                      <input type="hidden" name="status" value="{{ filtro }}">
+                      <button class="botao botao-secundario botao-pequeno" type="submit">Devolver</button>
+                    </form>
+                  </div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <section class="card">
+      <div class="vazio">
+        <p class="vazio-titulo">{{ vazio_texto[filtro] }}</p>
+        {% if filtro != "todos" %}
+          <a class="botao botao-secundario" href="{{ url_for('emprestimos') }}">Ver todos</a>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

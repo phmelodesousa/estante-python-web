@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+
+{% set status_badge = {
+  "devolvido": ("badge-cinza", "Devolvido"),
+  "atrasado": ("badge-vermelho", "Atrasado"),
+  "no_prazo": ("badge-azul", "No prazo"),
+} %}
+
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Painel</h1>
+    <p class="texto-suave">Um resumo da biblioteca.</p>
+  </header>
+
+  <section class="grade-numeros">
+    <div class="card-numero">
+      <span class="numero">{{ resumo.livros }}</span>
+      <span class="rotulo">Títulos no acervo</span>
+    </div>
+    <div class="card-numero">
+      <span class="numero">{{ resumo.disponiveis }}</span>
+      <span class="rotulo">Exemplares disponíveis</span>
+    </div>
+    <div class="card-numero">
+      <span class="numero">{{ resumo.ativos }}</span>
+      <span class="rotulo">Empréstimos ativos</span>
+    </div>
+    <div class="card-numero {% if resumo.atrasados %}card-numero-alerta{% endif %}">
+      <span class="numero">{{ resumo.atrasados }}</span>
+      <span class="rotulo">Atrasados</span>
+    </div>
+  </section>
+
+  <section class="card" id="atrasados">
+    <h2>Empréstimos atrasados</h2>
+    {% if atrasados %}
+      <div class="tabela-envoltorio">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Leitor</th>
+              <th>Livro</th>
+              <th>Previsto para</th>
+              <th>Atraso</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in atrasados %}
+              <tr>
+                <td>{{ e.leitor }}</td>
+                <td>{{ e.livro }}</td>
+                <td>{{ e.data_prevista | data_br }}</td>
+                <td>
+                  <span class="badge badge-vermelho">
+                    {{ e.dias_atraso }} dia{{ "s" if e.dias_atraso != 1 }}
+                  </span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="vazio">
+        <p class="vazio-titulo">Nenhum empréstimo atrasado</p>
+        <p class="texto-suave">Todos os livros emprestados estão dentro do prazo.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card" id="recentes">
+    <h2>Empréstimos mais recentes</h2>
+    {% if recentes %}
+      <div class="tabela-envoltorio">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Livro</th>
+              <th>Leitor</th>
+              <th>Emprestado em</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in recentes %}
+              {% set classe, texto = status_badge[e.status] %}
+              <tr>
+                <td>{{ e.livro }}</td>
+                <td>{{ e.leitor }}</td>
+                <td>{{ e.data_emprestimo | data_br }}</td>
+                <td><span class="badge {{ classe }}">{{ texto }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p><a class="botao botao-secundario botao-pequeno" href="{{ url_for('emprestimos') }}">Ver todos os empréstimos</a></p>
+    {% else %}
+      <div class="vazio">
+        <p class="vazio-titulo">Nenhum empréstimo registrado</p>
+        <p class="texto-suave">Os empréstimos mais recentes aparecem aqui.</p>
+        <a class="botao botao-principal" href="{{ url_for('novo_emprestimo') }}">Novo empréstimo</a>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

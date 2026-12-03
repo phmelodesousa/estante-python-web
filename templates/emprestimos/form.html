@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block titulo %}Novo empréstimo{% endblock %}
+{% block conteudo %}
+  <header class="cabecalho-pagina">
+    <h1>Novo empréstimo</h1>
+    <p class="texto-suave">O empréstimo começa hoje, com prazo de {{ prazo }} dias.</p>
+  </header>
+
+  {% if not livros %}
+    <section class="card">
+      <div class="vazio">
+        <p class="vazio-titulo">Nenhum livro disponível</p>
+        <p class="texto-suave">Todos os exemplares estão emprestados no momento.</p>
+        <a class="botao botao-secundario" href="{{ url_for('emprestimos') }}">Voltar aos empréstimos</a>
+      </div>
+    </section>
+  {% elif not leitores %}
+    <section class="card">
+      <div class="vazio">
+        <p class="vazio-titulo">Nenhum leitor cadastrado</p>
+        <p class="texto-suave">Cadastre um leitor antes de registrar empréstimos.</p>
+        <a class="botao botao-principal" href="{{ url_for('novo_leitor') }}">Novo leitor</a>
+      </div>
+    </section>
+  {% else %}
+    <section class="card">
+      <form class="formulario" method="post" novalidate>
+        <div class="campo {% if erros.livro_id %}campo-erro{% endif %}">
+          <label for="livro_id">Livro</label>
+          <select id="livro_id" name="livro_id">
+            <option value="">Escolha um livro…</option>
+            {% for livro in livros %}
+              <option value="{{ livro.id }}"
+                      {% if valores.livro_id == livro.id | string %}selected{% endif %}>
+                {{ livro.titulo }} — {{ livro.autor }} ({{ livro.disponiveis }} de {{ livro.exemplares }} disponíveis)
+              </option>
+            {% endfor %}
+          </select>
+          {% if erros.livro_id %}
+            <span class="mensagem-erro">{{ erros.livro_id }}</span>
+          {% else %}
+            <span class="ajuda">Só aparecem livros com exemplar disponível.</span>
+          {% endif %}
+        </div>
+
+        <div class="campo {% if erros.leitor_id %}campo-erro{% endif %}">
+          <label for="leitor_id">Leitor</label>
+          <select id="leitor_id" name="leitor_id">
+            <option value="">Escolha um leitor…</option>
+            {% for leitor in leitores %}
+              <option value="{{ leitor.id }}"
+                      {% if valores.leitor_id == leitor.id | string %}selected{% endif %}>
+                {{ leitor.nome }} ({{ leitor.email }})
+              </option>
+            {% endfor %}
+          </select>
+          {% if erros.leitor_id %}
+            <span class="mensagem-erro">{{ erros.leitor_id }}</span>
+          {% endif %}
+        </div>
+
+        <div class="campo">
+          <label>Data de devolução</label>
+          <span id="data-devolucao">{{ data_prevista | data_br }}</span>
+          <span class="ajuda">Calculada pelo sistema: hoje + {{ prazo }} dias.</span>
+        </div>
+
+        <div class="formulario-acoes">
+          <button class="botao botao-principal" type="submit">Emprestar</button>
+          <a class="botao botao-secundario" href="{{ url_for('emprestimos') }}">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}
